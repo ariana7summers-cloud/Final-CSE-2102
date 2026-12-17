@@ -1,0 +1,4 @@
+For this lab, I implemented a backend server using Python Flask to understand the fundamentals of the HTTP protocol. 
+I added a new POST endpoint at /factor that receives an integer parameter (inINT) in JSON format. 
+The endpoint checks if the number is prime using a helper function; if it is prime, it returns a list containing just that number.
+ If the number is a composite (not prime), it computes its factors using a trial division algorithm and prepends 1 to match the lab's requirement (e.g., inputting 12 returns [1, 2, 2, 3]). Finally, I developed comprehensive unit tests using Python’s built-in unittest framework to validate both helper functions and API endpoint responses for both prime and composite numbers.

@@ -1,0 +1,28 @@
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class TestPizza {
+
+    @Test
+    public void testCreateCheesePizza() {
+        PizzaFactory factory = new PizzaFactory();
+        Pizza pizza = factory.createPizza("cheese");
+        assertNotNull("Cheese pizza should not be null", pizza);
+        assertTrue("Should be an instance of Cheese", pizza instanceof Cheese);
+    }
+
+    @Test
+    public void testCreateGreekPizza() {
+        PizzaFactory factory = new PizzaFactory();
+        Pizza pizza = factory.createPizza("greek");
+        assertNotNull("Greek pizza should not be null", pizza);
+        assertTrue("Should be an instance of Greek", pizza instanceof Greek);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testInvalidPizzaType() {
+        PizzaFactory factory = new PizzaFactory();
+        // Edge case: Passing an unknown pizza type should throw an exception
+        factory.createPizza("hawaiianpizza");
+    }
+}
